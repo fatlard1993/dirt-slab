@@ -3,6 +3,9 @@
     "Half-height dirt, grass, farmland, path and the rest, with the crops, plants, spreading, snow and worldgen that full blocks get."
   ],
   "versions": {
+    "2.0.11": [
+      "A mod menu icon: a grass hillside stepping up in half blocks, a path slab in front and a poppy on the top slab."
+    ],
     "2.0.10": [
       "Describes itself in one short line of what it adds."
     ],
