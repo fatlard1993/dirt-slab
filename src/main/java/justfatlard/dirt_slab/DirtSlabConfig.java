@@ -2,9 +2,10 @@ package justfatlard.dirt_slab;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.io.Writer;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -74,18 +75,24 @@ public class DirtSlabConfig {
 
 	private void save() {
 		try {
+			JsonObject json = new JsonObject();
+			json.add("worldgen_enabled", new JsonPrimitive(worldgenEnabled));
+
+			JsonObject slabs = new JsonObject();
+			for (Map.Entry<String, String> entry : terrainSlabs.entrySet()) {
+				slabs.addProperty(entry.getKey(), entry.getValue());
+			}
+			json.add("terrain_slabs", slabs);
+
 			Files.createDirectories(CONFIG_PATH.getParent());
-			try (Writer writer = Files.newBufferedWriter(CONFIG_PATH)) {
-				JsonObject json = new JsonObject();
-				json.add("worldgen_enabled", new JsonPrimitive(worldgenEnabled));
-
-				JsonObject slabs = new JsonObject();
-				for (Map.Entry<String, String> entry : terrainSlabs.entrySet()) {
-					slabs.addProperty(entry.getKey(), entry.getValue());
-				}
-				json.add("terrain_slabs", slabs);
-
-				GSON.toJson(json, writer);
+			// Written beside the real file and moved over it whole: opening the real file to write
+			// empties it first, and a game stopped mid-write leaves a torn file read back as defaults.
+			Path tmp = CONFIG_PATH.resolveSibling(CONFIG_PATH.getFileName() + ".tmp");
+			Files.writeString(tmp, GSON.toJson(json));
+			try {
+				Files.move(tmp, CONFIG_PATH, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+			} catch (AtomicMoveNotSupportedException e) {
+				Files.move(tmp, CONFIG_PATH, StandardCopyOption.REPLACE_EXISTING);
 			}
 		} catch (IOException e) {
 			LOGGER.error("Failed to save config", e);
