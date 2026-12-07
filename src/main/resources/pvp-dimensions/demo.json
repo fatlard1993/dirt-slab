@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Digger", "disguise": "minecraft:villager" },
     "name": "Dirt Slab",
     "icon": "dirt-slab-justfatlard:grass_slab",
     "about": [
