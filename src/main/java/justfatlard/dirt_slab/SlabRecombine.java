@@ -57,9 +57,9 @@ public final class SlabRecombine {
 
 		serverLevel.setBlockAndUpdate(pos, whole);
 
-		var sound = whole.getSoundType();
-		level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS,
-			(sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+		var sound = whole.getSounds(level);
+		sound.placeSound().ifPresent(place -> level.playSound(null, pos, place.value(), SoundSource.BLOCKS,
+			(sound.volume() + 1.0F) / 2.0F, sound.pitch() * 0.8F));
 		if (!player.isCreative()) held.shrink(1);
 
 		return InteractionResult.SUCCESS;

@@ -191,7 +191,7 @@ public class TerrainSlabFeature implements Feature {
 				if (startChunk == null) continue;
 
 				StructureStart start = startChunk.getStartForStructure(reference.getKey());
-				if (start == null || !start.isValid()) continue;
+				if (start == null) continue;
 
 				// Piece boxes, not the structure's overall box. A village's overall box
 				// spans the whole settlement including every street and yard between the

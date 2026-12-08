@@ -138,7 +138,7 @@ public final class HoeShovelInteraction {
 		} else if (block == DirtSlabBlocks.DIRT_SLAB || block == DirtSlabBlocks.GRASS_SLAB || block == DirtSlabBlocks.GRASS_PATH_SLAB) {
 			newState = SlabRegistry.copySlabProperties(state, DirtSlabBlocks.FARMLAND_SLAB);
 			if (!world.isClientSide()) {
-				world.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GRASS_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+				world.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GRASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
 		}
 

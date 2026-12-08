@@ -77,7 +77,7 @@ public class SlabLeafLitterBlock extends VegetationBlock implements OffsetableSl
 			if (!player.isCreative()) {
 				stack.shrink(1);
 			}
-			world.playSound(player, pos, SoundEvents.MOSS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+			world.playSound(player, pos, SoundEvents.MOSS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
 			return InteractionResult.SUCCESS;
 		}
 
