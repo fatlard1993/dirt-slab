@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.dirt_slab.gametest.SmokeTest",
-			"justfatlard.dirt_slab.gametest.TerrainDrops"
+			"justfatlard.dirt_slab.gametest.TerrainDrops",
+			"justfatlard.dirt_slab.gametest.CreativeTabPlacing"
 		]
 	},
 	"depends": {

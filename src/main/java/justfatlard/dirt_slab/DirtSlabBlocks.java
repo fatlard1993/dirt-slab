@@ -309,17 +309,18 @@ public class DirtSlabBlocks {
 		registerBlock("mangrove_propagule_slab", MANGROVE_PROPAGULE_SLAB, Blocks.MANGROVE_PROPAGULE);
 		registerBlock("pale_oak_sapling_slab", PALE_OAK_SAPLING_SLAB, Blocks.PALE_OAK_SAPLING);
 
-		// Add items to the building blocks creative tab
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
-			content.accept(COARSE_DIRT_SLAB);
-			content.accept(DIRT_SLAB);
-			content.accept(FARMLAND_SLAB);
-			content.accept(GRASS_PATH_SLAB);
-			content.accept(GRASS_SLAB);
-			content.accept(MUD_SLAB);
-			content.accept(MYCELIUM_SLAB);
-			content.accept(PODZOL_SLAB);
-			content.accept(ROOTED_DIRT_SLAB);
+		// Each slab straight after its block in Natural Blocks, where vanilla keeps the dirts,
+		// the way vanilla follows a building block with its slab
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
+			output.insertAfter(Items.GRASS_BLOCK, GRASS_SLAB);
+			output.insertAfter(Items.PODZOL, PODZOL_SLAB);
+			output.insertAfter(Items.MYCELIUM, MYCELIUM_SLAB);
+			output.insertAfter(Items.DIRT_PATH, GRASS_PATH_SLAB);
+			output.insertAfter(Items.DIRT, DIRT_SLAB);
+			output.insertAfter(Items.COARSE_DIRT, COARSE_DIRT_SLAB);
+			output.insertAfter(Items.ROOTED_DIRT, ROOTED_DIRT_SLAB);
+			output.insertAfter(Items.FARMLAND, FARMLAND_SLAB);
+			output.insertAfter(Items.MUD, MUD_SLAB);
 		});
 	}
 }
