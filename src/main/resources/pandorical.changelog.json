@@ -3,6 +3,9 @@
     "Half-height dirt, grass, farmland, path and the rest, with the crops, plants, spreading, snow and worldgen that full blocks get."
   ],
   "versions": {
+    "2.0.14": [
+      "The dirt slabs each sit straight after their block in the Natural Blocks tab, where vanilla keeps its dirt, not at the end of Building Blocks."
+    ],
     "2.0.13": [
       "The demo's guide is Digger as a villager, where npcd is installed."
     ],
