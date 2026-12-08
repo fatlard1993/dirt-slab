@@ -78,7 +78,7 @@ public class SlabBigDripleafBlock extends Block implements SimpleWaterloggedBloc
 	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
 		BlockPos pos = ctx.getClickedPos();
 		Direction facing = ctx.getHorizontalDirection().getOpposite();
-		boolean waterlogged = ctx.getLevel().getFluidState(pos).getType() == Fluids.WATER;
+		boolean waterlogged = ctx.getLevel().getFluidState(pos).isSourceOfType(Fluids.WATER);
 		boolean bottomOffset = shouldOffset(ctx.getLevel(), pos);
 		return this.defaultBlockState()
 			.setValue(FACING, facing)
@@ -101,7 +101,7 @@ public class SlabBigDripleafBlock extends Block implements SimpleWaterloggedBloc
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Override

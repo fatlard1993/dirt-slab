@@ -77,7 +77,7 @@ public class SlabWildflowersBlock extends VegetationBlock implements OffsetableS
 			if (!player.isCreative()) {
 				stack.shrink(1);
 			}
-			world.playSound(player, pos, SoundEvents.PINK_PETALS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+			world.playSound(player, pos, SoundEvents.PINK_PETALS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
 			return InteractionResult.SUCCESS;
 		}
 
