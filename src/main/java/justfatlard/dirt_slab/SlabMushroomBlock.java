@@ -40,22 +40,12 @@ public class SlabMushroomBlock extends VegetationBlock implements OffsetableSlab
 		return SlabRegistry.isTerrainSlab(floor.getBlock());
 	}
 
+	/**
+	 * Any terrain slab holds a mushroom, in any light: since 26.4 a mushroom stands on any solid top
+	 * in daylight, and darkness only decides whether it spreads.
+	 */
 	@Override
 	public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-		BlockPos groundPos = pos.below();
-		BlockState groundState = world.getBlockState(groundPos);
-		Block groundBlock = groundState.getBlock();
-
-		// Can always place on mycelium and podzol slabs
-		if (groundBlock == DirtSlabBlocks.MYCELIUM_SLAB || groundBlock == DirtSlabBlocks.PODZOL_SLAB) {
-			return true;
-		}
-
-		// Can place on other dirt slabs in low light
-		if (SlabRegistry.isTerrainSlab(groundBlock) && world.getRawBrightness(pos, 0) < 13) {
-			return true;
-		}
-
-		return false;
+		return SlabRegistry.isTerrainSlab(world.getBlockState(pos.below()).getBlock());
 	}
 }
