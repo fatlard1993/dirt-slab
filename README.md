@@ -28,7 +28,7 @@ All slabs appear in the Building Blocks creative tab. Three of the full block in
 
 Terrain slabs generate naturally at terrain edges, creating smoother transitions between elevations. Works with:
 - All dirt-type slabs
-- Stone variants (stone, deepslate, tuff, andesite, diorite, granite)
+- Stone variants (stone, deepslate, tuff, andesite, diorite, granite, calcite)
 - Sandstone variants
 
 Plants on bottom slabs automatically convert to offset-rendered slab variants.
@@ -107,7 +107,8 @@ With [Mixed Slabs](https://github.com/fatlard1993/mixed-slabs) installed, a terr
 | Key | Default | Description |
 |-----|---------|-------------|
 | `worldgen_enabled` | `true` | Generate terrain slabs at terrain edges. Read at startup. Also on Dirt Slab's page of the Pandorical mods menu, for ops, as "Slabs in new terrain" |
-| `terrain_slabs` | the blocks under World Generation | Full block id → slab id pairs that worldgen converts: grass, dirt, coarse dirt, podzol, mycelium, mud, rooted dirt and dirt path to this mod's slabs; stone, deepslate (to `deepslate_tile_slab`), tuff, andesite, diorite, granite, sandstone, smooth sandstone, red sandstone and smooth red sandstone to vanilla slabs. A pair naming a block that doesn't exist is skipped |
+| `terrain_slabs` | the blocks under World Generation | Full block id → slab id pairs that worldgen converts: grass, dirt, coarse dirt, podzol, mycelium, mud, rooted dirt and dirt path to this mod's slabs; stone, deepslate (to `deepslate_tile_slab`), tuff, andesite, diorite, granite, calcite, sandstone, smooth sandstone, red sandstone and smooth red sandstone to vanilla slabs. A pair naming a block that doesn't exist is skipped. A pair added to the defaults in an update (calcite) is written into an existing file once; delete it and it stays deleted |
+| `defaults_version` | current | Which update's default pairs the file has already been given. Leave it alone |
 
 ## Pandorical
 
