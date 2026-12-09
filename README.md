@@ -47,6 +47,8 @@ Plants render on bottom slabs at the right vertical offset. Supported plants:
 
 **Other:** Mushrooms, Pink Petals, Wildflowers, Leaf Litter, Sugar Cane, Bamboo, Cactus Flower, Firefly Bush, Sweet Berry Bush, Azalea, Moss Carpet, Pale Moss Carpet
 
+Mushrooms stand on any terrain slab in any light, as they do on a solid block since 26.4; they spread only in the dark (brightness below 13), or onto mycelium and podzol slabs in any light.
+
 **Dripleaf & Vines:** Small Dripleaf, Big Dripleaf, Cave Vines, Pale Hanging Moss, Spore Blossom, Hanging Roots
 
 **Saplings:** All vanilla saplings (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Cherry, Mangrove, Pale Oak)
