@@ -26,7 +26,7 @@ public class DirtSlab implements ModInitializer {
 		SlabRegistry.initTerrainSlabs(config.resolveTerrainSlabs());
 		PandoricalApi.settings().serverGroup(MOD_ID, "Dirt Slab")
 			.toggle("worldgenEnabled", "Slabs in new terrain", true)
-			.describe("From the next restart, in land generated after it")
+			.describe("From the next time the server or world starts, in land generated after it")
 			.backedBy(player -> config.worldgenEnabled, (player, on) -> config.setWorldgenEnabled(on));
 
 		SlabStructureProcessor.register();
