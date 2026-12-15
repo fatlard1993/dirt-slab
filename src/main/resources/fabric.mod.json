@@ -6,7 +6,8 @@
 	"description": "Half-height dirt, grass and farmland that behave like the full blocks",
 	"authors": ["justfatlard"],
 	"contact": {
-		"sources": "https://github.com/fatlard1993/dirt-slab"
+		"sources": "https://github.com/fatlard1993/dirt-slab",
+		"issues": "https://github.com/fatlard1993/dirt-slab/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/dirt-slab-justfatlard/icon.png",
