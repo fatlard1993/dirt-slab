@@ -4,6 +4,9 @@
   ],
   "group": "Building",
   "versions": {
+    "2.0.17": [
+      "A block an explosion breaks can split into its slab, any block with one, so craters read as rubble."
+    ],
     "2.0.16": [
       "Mushrooms stand on dirt slabs in daylight, as they do on dirt since 26.4; only spreading still needs the dark.",
       "Calcite edges in new terrain become calcite slabs, and a settings file from before gains the pair once."
