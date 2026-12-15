@@ -20,9 +20,6 @@
     "2.0.12": [
       "A game stopped while saving its settings no longer leaves the file torn and read back as defaults."
     ],
-    "2.0.11": [
-      "A mod menu icon: a grass hillside stepping up in half blocks, a path slab in front and a poppy on the top slab."
-    ],
     "2.0.9": [
       "A farmer finds farmland slabs in the same look around it takes for farmland, instead of a second one."
     ],
