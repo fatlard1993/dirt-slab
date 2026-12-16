@@ -11,9 +11,6 @@
       "Mushrooms stand on dirt slabs in daylight, as they do on dirt since 26.4; only spreading still needs the dark.",
       "Calcite edges in new terrain become calcite slabs, and a settings file from before gains the pair once."
     ],
-    "2.0.15": [
-      "Runs on Minecraft 26.4."
-    ],
     "2.0.14": [
       "The dirt slabs each sit straight after their block in the Natural Blocks tab, where vanilla keeps its dirt, not at the end of Building Blocks."
     ],
