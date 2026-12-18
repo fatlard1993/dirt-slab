@@ -12,7 +12,8 @@
 			"justfatlard.dirt_slab.gametest.TerrainDrops",
 			"justfatlard.dirt_slab.gametest.CreativeTabPlacing",
 			"justfatlard.dirt_slab.gametest.MushroomsInDaylight",
-			"justfatlard.dirt_slab.gametest.CalciteSlabs"
+			"justfatlard.dirt_slab.gametest.CalciteSlabs",
+			"justfatlard.dirt_slab.gametest.PlantsSetOnSlabs"
 		]
 	},
 	"depends": {

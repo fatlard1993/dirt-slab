@@ -16,6 +16,7 @@
 		"FlowerPlacementMixin",
 		"GrassBlockMixin",
 		"HangingRootsMixin",
+		"LevelPlantMixin",
 		"LeafLitterMixin",
 		"MossBlockMixin",
 		"MushroomPlantMixin",

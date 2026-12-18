@@ -7,8 +7,13 @@ import java.util.Map;
 import java.util.Set;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.TallFlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * Single source of truth for vanilla block → slab block mappings.
@@ -260,6 +265,31 @@ public class SlabRegistry {
 		// Check if it's already one of our terrain slabs (double → single)
 		if (ALL_TERRAIN_SLABS.contains(block)) return block;
 		return null;
+	}
+
+	/**
+	 * What a vanilla plant set on {@code ground} becomes: its slab variant when the ground is a
+	 * terrain slab, sunk half a block on a bottom one. A tall plant converts by its lower half only.
+	 * Anything else comes back as it was.
+	 */
+	public static BlockState plantOver(BlockState plant, BlockState ground) {
+		Block block = plant.getBlock();
+		Block slabBlock = PLANT_SLABS.get(block);
+		if (slabBlock == null || !isTerrainSlab(ground.getBlock()) || !(ground.getBlock() instanceof SlabBlock)) return plant;
+		if ((block instanceof DoublePlantBlock || block instanceof TallFlowerBlock)
+			&& plant.hasProperty(DoublePlantBlock.HALF) && plant.getValue(DoublePlantBlock.HALF) != DoubleBlockHalf.LOWER) return plant;
+
+		BlockState result = slabBlock.defaultBlockState();
+		if (slabBlock instanceof OffsetableSlab) {
+			result = result.setValue(OffsetableSlab.BOTTOM_OFFSET, ground.getValue(SlabBlock.TYPE) == SlabType.BOTTOM);
+		}
+		if (block == Blocks.SWEET_BERRY_BUSH && plant.hasProperty(BlockStateProperties.AGE_3)) {
+			result = result.setValue(SlabSweetBerryBushBlock.AGE, plant.getValue(BlockStateProperties.AGE_3));
+		}
+		if (block == Blocks.FLOWERING_AZALEA) {
+			result = result.setValue(SlabAzaleaBlock.FLOWERING, true);
+		}
+		return result;
 	}
 
 	/** Copy TYPE and WATERLOGGED from one slab state to another slab's default state. Other properties (SNOWY, MOISTURE) are intentionally dropped. */
