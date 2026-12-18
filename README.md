@@ -1,6 +1,6 @@
 # Dirt Slab
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/dirt-slab"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/dirt-slab"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Half-height dirt, grass and farmland that grow, spread, till and snow over like the full blocks, so a hillside can step in half blocks.
 
