@@ -4,6 +4,9 @@
   ],
   "group": "Building",
   "versions": {
+    "2.0.19": [
+      "A plant set straight into the world on a terrain slab takes its slab variant, as worldgen's do."
+    ],
     "2.0.17": [
       "A block an explosion breaks can split into its slab, any block with one, so craters read as rubble."
     ],
