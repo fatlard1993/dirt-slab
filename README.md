@@ -4,8 +4,7 @@
 
 Half-height dirt, grass and farmland that grow, spread, till and snow over like the full blocks, so a hillside can step in half blocks.
 
-![The underside of a dirt and stone overhang, stepping in half blocks](img.png)
-![A stone cave floor stepping down in slabs](img2.png)
+![The underside of a dirt and stone overhang, stepping in half blocks](screenshots/overhang.jpg)
 
 ## Slab blocks
 
@@ -29,6 +28,8 @@ Terrain slabs generate naturally at terrain edges, creating smoother transitions
 - Sandstone variants
 
 A plant that generates on a slab sits down at the slab's height.
+
+![A stone cave floor stepping down in half blocks](screenshots/cave-floor.jpg)
 
 ## Plant support
 
