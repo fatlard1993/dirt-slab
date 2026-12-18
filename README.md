@@ -4,12 +4,10 @@
 
 Half-height dirt, grass and farmland that grow, spread, till and snow over like the full blocks, so a hillside can step in half blocks.
 
-## Screenshots
+![The underside of a dirt and stone overhang, stepping in half blocks](img.png)
+![A stone cave floor stepping down in slabs](img2.png)
 
-![Dirt Slab](img.png)
-![Dirt Slab Grass](img2.png)
-
-## Slab Blocks
+## Slab blocks
 
 - Dirt
 - Coarse Dirt
@@ -23,16 +21,16 @@ Half-height dirt, grass and farmland that grow, spread, till and snow over like 
 
 Each slab sits after its block in the Natural Blocks tab. Three of the full block in a row craft six slabs (dirt path makes the grass path slab), and a shovel halves a full block in place (sneak + right-click).
 
-## World Generation
+## World generation
 
 Terrain slabs generate naturally at terrain edges, creating smoother transitions between elevations. Works with:
 - All dirt-type slabs
 - Stone variants (stone, deepslate, tuff, andesite, diorite, granite, calcite)
 - Sandstone variants
 
-Plants on bottom slabs automatically convert to offset-rendered slab variants.
+A plant that generates on a slab sits down at the slab's height.
 
-## Plant Support
+## Plant support
 
 Plants render on bottom slabs at the right vertical offset. Supported plants:
 
@@ -52,9 +50,9 @@ Plants render on bottom slabs at the right vertical offset. Supported plants:
 
 Sugar cane and bamboo standing on a slab grow as the slab kind all the way up, so the whole stalk sits at the slab's height.
 
-Mushrooms stand on any terrain slab in any light, as they do on a solid block since 26.4; they spread only in the dark (brightness below 13), or onto mycelium and podzol slabs in any light.
+Mushrooms stand on any terrain slab in any light, as they do on a solid block; they spread only in the dark (brightness below 13), or onto mycelium and podzol slabs in any light.
 
-## Snow Support
+## Snow support
 
 Snow layers work on bottom slabs:
 - Accumulates from weather in snowy biomes
@@ -62,7 +60,7 @@ Snow layers work on bottom slabs:
 - Manual placement with snow items
 - Grass and mycelium slabs show snowy texture when snow is on top
 
-## Tool Interactions
+## Tool interactions
 
 **Shovel:**
 - Right-click dirt or grass slab: path slab
@@ -80,7 +78,7 @@ Snow layers work on bottom slabs:
 - Podzol surrounded by eight mushrooms makes mycelium
 - Any leaves, grass block, sand and coarse dirt (shapeless) make three podzol
 
-## Vanilla Parity
+## Vanilla parity
 
 - Grass and mycelium spread across blocks and slabs
 - Sheep eat grass from grass slabs
@@ -101,6 +99,8 @@ With [Mixed Slabs](https://github.com/fatlard1993/mixed-slabs) installed, a terr
 
 ## For server owners
 
+Dirt Slab goes on the server, with [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical).
+
 ### Config
 
 `config/dirt-slab.json`, written with defaults on first run:
@@ -108,7 +108,7 @@ With [Mixed Slabs](https://github.com/fatlard1993/mixed-slabs) installed, a terr
 | Key | Default | Description |
 |-----|---------|-------------|
 | `worldgen_enabled` | `true` | Generate terrain slabs at terrain edges. Read at startup. Also on Dirt Slab's page of the Pandorical mods menu, for ops, as "Slabs in new terrain" |
-| `terrain_slabs` | the blocks under World Generation | Full block id to slab id pairs that worldgen converts: grass, dirt, coarse dirt, podzol, mycelium, mud, rooted dirt and dirt path to this mod's slabs; stone, deepslate (to `deepslate_tile_slab`), tuff, andesite, diorite, granite, calcite, sandstone, smooth sandstone, red sandstone and smooth red sandstone to vanilla slabs. A pair naming a block that doesn't exist is skipped. A pair added to the defaults in an update (calcite) is written into an existing file once; delete it and it stays deleted |
+| `terrain_slabs` | the blocks under World generation | Full block id to slab id pairs that worldgen converts: grass, dirt, coarse dirt, podzol, mycelium, mud, rooted dirt and dirt path to this mod's slabs; stone, deepslate (to `deepslate_tile_slab`), tuff, andesite, diorite, granite, calcite, sandstone, smooth sandstone, red sandstone and smooth red sandstone to vanilla slabs. A pair naming a block that doesn't exist is skipped. A pair added to the defaults in an update (calcite) is written into an existing file once; delete it and it stays deleted |
 | `defaults_version` | current | Which update's default pairs the file has already been given. Leave it alone |
 
 ### Pandorical
