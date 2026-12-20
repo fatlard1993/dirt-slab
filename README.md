@@ -52,11 +52,6 @@ Dirt Slab goes on the server, with [Fabric API](https://modrinth.com/mod/fabric-
 
 Dirt Slab runs on both sides and uses Pandorical to register and draw its slabs, and to tint them like the grass, stems, leaves and sugar cane they stand in for. Pandorical is required, with no fallback: on the server to run Dirt Slab, and on every client to see the slabs and their tints. Without it the mod does not load.
 
-### Downloads
-
-[![CurseForge](http://cf.way2muchnoise.eu/full_dirt-slab_downloads.svg)](http://www.curseforge.com/minecraft/mc-mods/dirt-slab)
-[![CurseForge](http://cf.way2muchnoise.eu/versions/dirt-slab.svg)](http://www.curseforge.com/minecraft/mc-mods/dirt-slab)
-
 ### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
