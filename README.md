@@ -11,14 +11,14 @@ Half-height dirt, grass and farmland that grow, spread, till and snow over like 
 - Dirt
 - Coarse Dirt
 - Farmland
-- Grass Path
+- Dirt Path
 - Grass
 - Mud
 - Mycelium
 - Podzol
 - Rooted Dirt
 
-Each slab sits after its block in the Natural Blocks tab. Three of the full block in a row craft six slabs (dirt path makes the grass path slab), and a shovel halves a full block in place (sneak + right-click).
+Each slab sits after its block in the Natural Blocks tab. Three of the full block in a row craft six slabs (dirt path makes the dirt path slab), and a shovel halves a full block in place (sneak + right-click).
 
 ## The few things worth knowing
 
