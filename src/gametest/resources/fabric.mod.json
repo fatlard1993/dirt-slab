@@ -13,7 +13,8 @@
 			"justfatlard.dirt_slab.gametest.CreativeTabPlacing",
 			"justfatlard.dirt_slab.gametest.MushroomsInDaylight",
 			"justfatlard.dirt_slab.gametest.CalciteSlabs",
-			"justfatlard.dirt_slab.gametest.PlantsSetOnSlabs"
+			"justfatlard.dirt_slab.gametest.PlantsSetOnSlabs",
+			"justfatlard.dirt_slab.gametest.SunkBlocksAreHit"
 		]
 	},
 	"depends": {
