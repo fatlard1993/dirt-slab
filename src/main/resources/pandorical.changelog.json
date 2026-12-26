@@ -4,6 +4,9 @@
   ],
   "group": "Building",
   "versions": {
+    "2.0.23": [
+      "Falling snow lies on a dirt slab as deep as on the blocks beside it, one layer unless a game rule says more, and not beside a light."
+    ],
     "2.0.21": [
       "The grass path slab is called the dirt path slab, after the game's own dirt path."
     ],
