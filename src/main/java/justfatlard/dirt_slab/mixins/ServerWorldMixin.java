@@ -9,74 +9,53 @@ import justfatlard.dirt_slab.SlabRegistry;
 import justfatlard.dirt_slab.SlabSnowLayerBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 @Mixin(ServerLevel.class)
 public class ServerWorldMixin {
 
 	/**
-	 * After vanilla chunk tick, check if snow should be placed on our slabs
-	 * This handles weather-based snow accumulation
+	 * Snow falls on a bottom slab as the game has it fall on a full block: where and as often as its
+	 * own snow does, no deeper than the {@code max_snow_accumulation_height} game rule, and not beside
+	 * a light that would melt it. The game's own snow layer cannot stand on a bottom slab, so where
+	 * this one lands the game has just laid nothing.
 	 */
-	@Inject(method = "tickChunk", at = @At("TAIL"))
-	private void handleSnowOnSlabs(LevelChunk chunk, int randomTickSpeed, CallbackInfo ci) {
+	@Inject(method = "tickPrecipitation", at = @At("TAIL"))
+	private void dirtSlab$snowOnSlabs(BlockPos pos, CallbackInfo ci) {
 		ServerLevel world = (ServerLevel)(Object)this;
+		if (!world.isRaining()) return;
+		int deepest = Math.min(world.getGameRules().get(GameRules.MAX_SNOW_ACCUMULATION_HEIGHT), 8);
+		if (deepest <= 0) return;
 
-		// Only proceed if it's raining (which includes snow in cold biomes)
-		if (!world.isRaining()) {
-			return;
-		}
+		// The top block that blocks motion, or the place above it: either may be the slab.
+		BlockPos top = world.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos);
+		BlockPos slab = isBottomSlab(world.getBlockState(top)) ? top : top.below();
+		BlockState slabState = world.getBlockState(slab);
+		if (!isBottomSlab(slabState)) return;
 
-		// Random chance check similar to vanilla
-		if (world.getRandom().nextInt(16) != 0) {
-			return;
-		}
+		BlockPos snowPos = slab.above();
+		if (world.getBiome(snowPos).value().getPrecipitationAt(snowPos, world.getSeaLevel()) != Biome.Precipitation.SNOW) return;
+		if (world.getBrightness(LightLayer.BLOCK, snowPos) >= 10) return;
 
-		// Get a random position in the chunk
-		BlockPos startPos = world.getBlockRandomPos(
-			chunk.getPos().getMinBlockX(), 0, chunk.getPos().getMinBlockZ(), 15
-		);
-
-		// Get the top position that blocks motion
-		BlockPos topPos = world.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, startPos);
-		BlockState stateAtTop = world.getBlockState(topPos);
-
-		// Case 1: heightmap returned the position of a bottom slab directly
-		if (SlabRegistry.isTerrainSlab(stateAtTop.getBlock()) && stateAtTop.hasProperty(SlabBlock.TYPE)
-			&& stateAtTop.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
-			tryPlaceSnowOnSlab(world, stateAtTop, topPos.above());
-			return;
-		}
-
-		// Case 2: heightmap returned the air position above a bottom slab
-		BlockPos belowPos = topPos.below();
-		BlockState belowState = world.getBlockState(belowPos);
-
-		if (SlabRegistry.isTerrainSlab(belowState.getBlock()) && belowState.hasProperty(SlabBlock.TYPE)
-			&& belowState.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
-			tryPlaceSnowOnSlab(world, belowState, topPos);
+		BlockState there = world.getBlockState(snowPos);
+		if (there.isAir()) {
+			world.setBlockAndUpdate(snowPos, SlabSnowLayerBlock.createForSlab(slabState));
+		} else if (there.is(DirtSlabBlocks.SNOW_LAYER_SLAB) && there.getValue(SlabSnowLayerBlock.LAYERS) < deepest) {
+			BlockState deeper = there.setValue(SlabSnowLayerBlock.LAYERS, there.getValue(SlabSnowLayerBlock.LAYERS) + 1);
+			Block.pushEntitiesUp(there, deeper, world, snowPos);
+			world.setBlockAndUpdate(snowPos, deeper);
 		}
 	}
 
-	private static void tryPlaceSnowOnSlab(ServerLevel world, BlockState slabState, BlockPos snowPos) {
-		Biome biome = world.getBiome(snowPos).value();
-		if (biome.getPrecipitationAt(snowPos, world.getSeaLevel()) != Biome.Precipitation.SNOW) return;
-
-		BlockState stateAtSnowPos = world.getBlockState(snowPos);
-
-		if (stateAtSnowPos.isAir()) {
-			world.setBlock(snowPos, SlabSnowLayerBlock.createForSlab(slabState), Block.UPDATE_ALL);
-		} else if (stateAtSnowPos.is(DirtSlabBlocks.SNOW_LAYER_SLAB)) {
-			int currentLayers = stateAtSnowPos.getValue(SlabSnowLayerBlock.LAYERS);
-			if (currentLayers < 8) {
-				world.setBlock(snowPos, stateAtSnowPos.setValue(SlabSnowLayerBlock.LAYERS, currentLayers + 1), Block.UPDATE_ALL);
-			}
-		}
+	private static boolean isBottomSlab(BlockState state) {
+		return SlabRegistry.isTerrainSlab(state.getBlock()) && state.hasProperty(SlabBlock.TYPE)
+			&& state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
 	}
 }

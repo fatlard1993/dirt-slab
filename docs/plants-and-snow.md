@@ -25,7 +25,7 @@ Mushrooms stand on any terrain slab in any light, as they do on a solid block; t
 ## Snow support
 
 Snow layers work on bottom slabs:
-- Accumulates from weather in snowy biomes
+- Accumulates from weather in snowy biomes, as deep as the `max_snow_accumulation_height` game rule lets it: one layer unless you change it
 - Snow golems leave trails on slabs
 - Manual placement with snow items
 - Grass and mycelium slabs show snowy texture when snow is on top
