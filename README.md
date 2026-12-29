@@ -50,7 +50,7 @@ Dirt Slab goes on the server, with [Fabric API](https://modrinth.com/mod/fabric-
 
 ### Pandorical
 
-Dirt Slab runs on both sides and uses Pandorical to register and draw its slabs, and to tint them like the grass, stems, leaves and sugar cane they stand in for. Pandorical is required, with no fallback: on the server to run Dirt Slab, and on every client to see the slabs and their tints. Without it the mod does not load.
+Dirt Slab runs on both sides and uses Pandorical to register and draw its slabs, and to tint them like the grass, stems, leaves and sugar cane they stand in for. Pandorical is required, with no fallback: on the server to run Dirt Slab, and on every player's own game to join and see the slabs and their tints. Without it the mod does not load.
 
 ### Development
 
