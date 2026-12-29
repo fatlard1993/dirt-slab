@@ -31,9 +31,7 @@ public class DirtSlab implements ModInitializer {
 
 		SlabStructureProcessor.register();
 
-		if (config.worldgenEnabled) {
-			DirtSlabWorldGen.register();
-		}
+		DirtSlabWorldGen.register(config.worldgenEnabled);
 
 		LOGGER.info("Loaded dirt-slab");
 	}

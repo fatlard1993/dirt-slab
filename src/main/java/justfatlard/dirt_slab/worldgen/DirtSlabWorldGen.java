@@ -32,8 +32,13 @@ public class DirtSlabWorldGen {
 	public static final ResourceKey<PlacedFeature> TERRAIN_SLAB_PLACED_KEY =
 		ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(DirtSlab.MOD_ID, "terrain_slab"));
 
-	public static void register() {
+	/**
+	 * The feature's type goes in whether or not slabs generate: the data files name it either way,
+	 * and a world whose data names a type nobody registered does not open.
+	 */
+	public static void register(boolean generate) {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(DirtSlab.MOD_ID, "terrain_slab"), TerrainSlabFeature.CODEC);
+		if (!generate) return;
 
 		BiomeModifications.addFeature(
 			BiomeSelectors.foundInOverworld(),
