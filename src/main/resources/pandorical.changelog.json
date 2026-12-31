@@ -5,7 +5,7 @@
   "group": "Building",
   "versions": {
     "2.0.24": [
-      "A world opens with slabs in new terrain turned off."
+      "A world with 'Slabs in new terrain' turned off no longer fails to open. It is still on unless you turn it off."
     ],
     "2.0.23": [
       "Falling snow lies on a dirt slab as deep as on the blocks beside it, one layer unless a game rule says more, and not beside a light."
